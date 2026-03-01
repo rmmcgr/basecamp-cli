@@ -10,12 +10,6 @@ A command-line interface for [Basecamp](https://basecamp.com).
 brew install rzolkos/tap/basecamp
 ```
 
-### AUR (Arch Linux)
-
-```bash
-yay -S basecamp-cli
-```
-
 ### Go
 
 ```bash
