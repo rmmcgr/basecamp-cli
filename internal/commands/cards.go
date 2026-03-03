@@ -56,7 +56,7 @@ type CardsOutput struct {
 }
 
 func (c *CardsCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -157,7 +157,7 @@ type ColumnsOutput struct {
 }
 
 func (c *ColumnsCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -212,7 +212,7 @@ type CardCreateOutput struct {
 }
 
 func (c *CardCreateCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -305,7 +305,7 @@ type CardUpdateOutput struct {
 }
 
 func (c *CardUpdateCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}

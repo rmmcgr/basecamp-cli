@@ -22,7 +22,7 @@ type CardTableForMove struct {
 }
 
 func (c *MoveCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 2)
 	if err != nil {
 		return err
 	}

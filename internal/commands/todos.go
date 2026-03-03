@@ -37,7 +37,7 @@ type TodosOutput struct {
 }
 
 func (c *TodosCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -119,7 +119,7 @@ type TodoDetailOutput struct {
 }
 
 func (c *TodoCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -166,7 +166,7 @@ func (c *TodoCmd) Run(args []string) error {
 type TodoCreateCmd struct{}
 
 func (c *TodoCreateCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -237,7 +237,7 @@ func (c *TodoCreateCmd) Run(args []string) error {
 type TodoCompleteCmd struct{}
 
 func (c *TodoCompleteCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -270,7 +270,7 @@ func (c *TodoCompleteCmd) Run(args []string) error {
 type TodoUncompleteCmd struct{}
 
 func (c *TodoUncompleteCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -304,7 +304,7 @@ func (c *TodoUncompleteCmd) Run(args []string) error {
 type TodoRepositionCmd struct{}
 
 func (c *TodoRepositionCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}

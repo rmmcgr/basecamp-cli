@@ -62,7 +62,7 @@ type CampfireLineBrief struct {
 }
 
 func (c *CampfireCmd) Run(args []string) error {
-	projectID, _, err := getProjectID(args)
+	projectID, _, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}
@@ -116,7 +116,7 @@ type CampfirePostOutput struct {
 }
 
 func (c *CampfirePostCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}

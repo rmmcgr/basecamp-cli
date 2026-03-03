@@ -16,7 +16,7 @@ type RecordingStatusOutput struct {
 }
 
 func (c *ArchiveCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -47,7 +47,7 @@ func (c *ArchiveCmd) Run(args []string) error {
 type UnarchiveCmd struct{}
 
 func (c *UnarchiveCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -78,7 +78,7 @@ func (c *UnarchiveCmd) Run(args []string) error {
 type TrashCmd struct{}
 
 func (c *TrashCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}

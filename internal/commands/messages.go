@@ -68,7 +68,7 @@ type MessageOutputBrief struct {
 }
 
 func (c *MessagesCmd) Run(args []string) error {
-	projectID, _, err := getProjectID(args)
+	projectID, _, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}
@@ -128,7 +128,7 @@ type MessageDetailOutput struct {
 }
 
 func (c *MessageCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -197,7 +197,7 @@ type MessageCreateOutput struct {
 }
 
 func (c *MessageCreateCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}

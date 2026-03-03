@@ -39,7 +39,7 @@ type BoardOutput struct {
 }
 
 func (c *BoardsCmd) Run(args []string) error {
-	projectID, _, err := getProjectID(args)
+	projectID, _, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}

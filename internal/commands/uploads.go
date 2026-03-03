@@ -116,7 +116,7 @@ type UploadBrief struct {
 }
 
 func (c *UploadsCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -186,7 +186,7 @@ type UploadDetailOutput struct {
 }
 
 func (c *UploadViewCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}

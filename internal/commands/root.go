@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/rzolkos/basecamp-cli/internal/config"
 )
@@ -246,7 +247,13 @@ func PrintJSON(v any) error {
 // getProjectID returns project ID from args[0] or .basecamp.yml, plus remaining args.
 // If project_id comes from config, args are returned unchanged.
 // If project_id comes from args[0], remaining args are returned.
-func getProjectID(args []string) (projectID string, remaining []string, err error) {
+//
+// minPositionalArgs is the number of non-flag positional args the command expects
+// besides project_id (e.g. 1 for a command that needs a board_id). When no config
+// is found, this is used to decide whether args[0] is a project_id or the first
+// required arg. If there aren't enough positional args for both project_id and the
+// command's required args, a clear error is returned instead of misinterpreting args.
+func getProjectID(args []string, minPositionalArgs int) (projectID string, remaining []string, err error) {
 	// First try to get from config
 	configProjectID, err := config.FindProjectID()
 	if err != nil {
@@ -258,9 +265,21 @@ func getProjectID(args []string) (projectID string, remaining []string, err erro
 		return configProjectID, args, nil
 	}
 
-	// Need project_id from args
-	if len(args) < 1 {
+	// No config found — count non-flag positional args.
+	// When a --flag is encountered, skip the next arg too (its value).
+	positionalCount := 0
+	for i := 0; i < len(args); i++ {
+		if strings.HasPrefix(args[i], "--") {
+			i++ // skip flag value
+		} else {
+			positionalCount++
+		}
+	}
+
+	// Need at least minPositionalArgs + 1 (for project_id) positional args
+	if positionalCount <= minPositionalArgs {
 		return "", nil, errors.New("project_id required: provide as argument or create .basecamp.yml with project_id")
 	}
+
 	return args[0], args[1:], nil
 }

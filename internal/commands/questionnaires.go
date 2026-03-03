@@ -79,7 +79,7 @@ type QuestionnaireOutput struct {
 }
 
 func (c *QuestionnaireCmd) Run(args []string) error {
-	projectID, _, err := getProjectID(args)
+	projectID, _, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}
@@ -119,7 +119,7 @@ type QuestionBrief struct {
 }
 
 func (c *QuestionsCmd) Run(args []string) error {
-	projectID, _, err := getProjectID(args)
+	projectID, _, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}
@@ -179,7 +179,7 @@ type QuestionDetailOutput struct {
 }
 
 func (c *QuestionCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -255,7 +255,7 @@ type QuestionAnswerBrief struct {
 }
 
 func (c *QuestionAnswersCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -328,7 +328,7 @@ type QuestionAnswerDetailOutput struct {
 }
 
 func (c *QuestionAnswerCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}

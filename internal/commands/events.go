@@ -95,7 +95,7 @@ type EventsProjectOutput struct {
 }
 
 func (c *EventsProjectCmd) Run(args []string) error {
-	projectID, _, err := getProjectID(args)
+	projectID, _, err := getProjectID(args, 0)
 	if err != nil {
 		return err
 	}
@@ -152,7 +152,7 @@ type EventsRecordingOutput struct {
 }
 
 func (c *EventsRecordingCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}

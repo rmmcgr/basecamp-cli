@@ -42,7 +42,7 @@ type StepCreateOutput struct {
 }
 
 func (c *StepCreateCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -126,7 +126,7 @@ type StepUpdateOutput struct {
 }
 
 func (c *StepUpdateCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -210,7 +210,7 @@ type StepCompleteOutput struct {
 }
 
 func (c *StepCompleteCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -246,7 +246,7 @@ func (c *StepCompleteCmd) Run(args []string) error {
 type StepUncompleteCmd struct{}
 
 func (c *StepUncompleteCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 1)
 	if err != nil {
 		return err
 	}
@@ -289,7 +289,7 @@ type StepRepositionOutput struct {
 }
 
 func (c *StepRepositionCmd) Run(args []string) error {
-	projectID, remaining, err := getProjectID(args)
+	projectID, remaining, err := getProjectID(args, 2)
 	if err != nil {
 		return err
 	}
